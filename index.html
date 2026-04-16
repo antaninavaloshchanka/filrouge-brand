@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fil Rouge — Brandbook Visual</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rouge: #8B2635;
+    --ivoire: #F5F0E8;
+    --terre: #C4A882;
+    --nuit: #2C2420;
+    --brume: #E8DDD4;
+    --bordeaux-doux: #6B3040;
+  }
+
+  body {
+    background: var(--ivoire);
+    color: var(--nuit);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -10%;
+    width: 120%;
+    height: 1px;
+    background: var(--rouge);
+    opacity: 0.3;
+    transform: rotate(-2deg);
+    animation: thread 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes thread {
+    0% { transform: rotate(-2deg) translateY(0); }
+    100% { transform: rotate(1deg) translateY(-20px); }
+  }
+
+  .hero-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(48px, 10vw, 120px);
+    letter-spacing: 0.15em;
+    color: var(--nuit);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .hero-thread {
+    width: 200px;
+    height: 2px;
+    background: var(--rouge);
+    margin: 0 auto 24px;
+    position: relative;
+  }
+
+  .hero-thread::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--rouge);
+    top: 0;
+    left: 0;
+    animation: pulse-thread 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-thread {
+    0%, 100% { opacity: 1; transform: scaleX(1); }
+    50% { opacity: 0.5; transform: scaleX(1.2); }
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(16px, 3vw, 24px);
+    color: var(--bordeaux-doux);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-sub {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terre);
+    margin-top: 40px;
+  }
+
+  /* ---- SECTIONS ---- */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terre);
+    margin-bottom: 40px;
+  }
+
+  .section-title span {
+    display: inline-block;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rouge);
+  }
+
+  /* ---- LOGO VARIANTS ---- */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .logo-card {
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    position: relative;
+  }
+
+  .logo-card.light {
+    background: #FDFBF7;
+    border: 1px solid var(--brume);
+  }
+
+  .logo-card.dark {
+    background: var(--nuit);
+  }
+
+  .logo-card.rouge {
+    background: var(--rouge);
+  }
+
+  .logo-wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 42px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .logo-card.light .logo-wordmark { color: var(--nuit); }
+  .logo-card.dark .logo-wordmark { color: var(--ivoire); }
+  .logo-card.rouge .logo-wordmark { color: var(--ivoire); }
+
+  .logo-line {
+    width: 100%;
+    max-width: 180px;
+    height: 1.5px;
+    margin: 12px auto 0;
+  }
+
+  .logo-card.light .logo-line { background: var(--rouge); }
+  .logo-card.dark .logo-line { background: var(--rouge); }
+  .logo-card.rouge .logo-line { background: var(--ivoire); opacity: 0.6; }
+
+  .logo-label {
+    position: absolute;
+    bottom: 16px;
+    right: 20px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .logo-card.light .logo-label { color: var(--nuit); }
+  .logo-card.dark .logo-label { color: var(--ivoire); }
+  .logo-card.rouge .logo-label { color: var(--ivoire); }
+
+  /* Monogram */
+  .monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 72px;
+    letter-spacing: 0.05em;
+    position: relative;
+  }
+
+  .monogram-card {
+    background: #FDFBF7;
+    border: 1px solid var(--brume);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    position: relative;
+  }
+
+  .monogram .letter-f { color: var(--nuit); }
+  .monogram .letter-r { color: var(--rouge); margin-left: -8px; }
+
+  .monogram-circle {
+    width: 140px;
+    height: 140px;
+    border: 1px solid var(--brume);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---- COLORS ---- */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .color-swatch {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .color-swatch:hover {
+    transform: scale(1.03);
+  }
+
+  .color-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .color-hex {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+  }
+
+  .swatch-rouge { background: var(--rouge); color: var(--ivoire); }
+  .swatch-ivoire { background: var(--ivoire); color: var(--nuit); border: 1px solid var(--brume); }
+  .swatch-terre { background: var(--terre); color: var(--nuit); }
+  .swatch-nuit { background: var(--nuit); color: var(--ivoire); }
+  .swatch-brume { background: var(--brume); color: var(--nuit); }
+  .swatch-bordeaux { background: var(--bordeaux-doux); color: var(--ivoire); }
+
+  /* ---- COLOR PROPORTIONS ---- */
+  .color-bar {
+    display: flex;
+    height: 60px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 40px;
+  }
+
+  .color-bar div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .bar-ivoire { background: var(--ivoire); flex: 45; color: var(--nuit); border: 1px solid var(--brume); }
+  .bar-nuit { background: var(--nuit); flex: 20; color: var(--ivoire); }
+  .bar-terre { background: var(--terre); flex: 15; color: var(--nuit); }
+  .bar-rouge { background: var(--rouge); flex: 12; color: var(--ivoire); }
+  .bar-brume { background: var(--brume); flex: 8; color: var(--nuit); }
+
+  /* ---- TYPOGRAPHY ---- */
+  .type-section {
+    margin-top: 40px;
+  }
+
+  .type-row {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--brume);
+  }
+
+  .type-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terre);
+    margin-bottom: 16px;
+  }
+
+  .type-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.2;
+    color: var(--nuit);
+  }
+
+  .type-display.italic {
+    font-style: italic;
+  }
+
+  .type-body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--nuit);
+    max-width: 600px;
+  }
+
+  .type-body-alt {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--nuit);
+    max-width: 600px;
+  }
+
+  .type-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--terre);
+    margin-top: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- MOCKUPS ---- */
+  .mockup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+  }
+
+  .mockup {
+    background: #FDFBF7;
+    border: 1px solid var(--brume);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .mockup-visual {
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+  }
+
+  .mockup-info {
+    padding: 20px;
+    border-top: 1px solid var(--brume);
+  }
+
+  .mockup-info h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .mockup-info p {
+    font-size: 12px;
+    color: var(--terre);
+  }
+
+  /* Label mockup */
+  .label-mockup {
+    width: 80px;
+    height: 120px;
+    background: var(--ivoire);
+    border: 1px solid var(--brume);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .label-mockup::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 15px;
+    background: var(--terre);
+    transform: translateX(-50%);
+  }
+
+  .label-mockup .label-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--nuit);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .label-mockup .label-line {
+    width: 20px;
+    height: 1px;
+    background: var(--rouge);
+    margin: 8px 0;
+    transform: rotate(90deg);
+  }
+
+  /* Hangtag mockup */
+  .hangtag {
+    width: 100px;
+    height: 160px;
+    background: var(--ivoire);
+    border: 1px solid var(--brume);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 10px;
+    position: relative;
+  }
+
+  .hangtag::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--terre);
+    border-radius: 50%;
+  }
+
+  .hangtag .tag-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--nuit);
+    margin-top: 10px;
+  }
+
+  .hangtag .tag-line {
+    width: 40px;
+    height: 1px;
+    background: var(--rouge);
+    margin: 10px 0;
+  }
+
+  .hangtag .tag-price {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--terre);
+  }
+
+  /* Shopper mockup */
+  .shopper {
+    width: 140px;
+    height: 160px;
+    background: var(--ivoire);
+    border: 1.5px solid var(--brume);
+    border-radius: 0 0 4px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .shopper::before, .shopper::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    width: 2px;
+    height: 20px;
+    background: var(--terre);
+    border-radius: 1px;
+  }
+
+  .shopper::before { left: 35px; transform: rotate(-5deg); }
+  .shopper::after { right: 35px; transform: rotate(5deg); }
+
+  .shopper .shopper-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--nuit);
+  }
+
+  /* Business card */
+  .bcard {
+    width: 200px;
+    height: 120px;
+    background: var(--nuit);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 16px;
+    position: relative;
+  }
+
+  .bcard .bc-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ivoire);
+  }
+
+  .bcard .bc-line {
+    width: 30px;
+    height: 1px;
+    background: var(--rouge);
+    margin: 8px 0;
+  }
+
+  .bcard .bc-info {
+    font-family: 'Inter', sans-serif;
+    font-size: 8px;
+    color: var(--terre);
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- INSTAGRAM GRID ---- */
+  .insta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-top: 40px;
+    max-width: 600px;
+  }
+
+  .insta-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    text-align: center;
+    padding: 20px;
+    line-height: 1.4;
+  }
+
+  .insta-cell:nth-child(1) { background: var(--brume); color: var(--nuit); }
+  .insta-cell:nth-child(2) { background: var(--nuit); color: var(--ivoire); }
+  .insta-cell:nth-child(3) { background: var(--ivoire); color: var(--rouge); border: 1px solid var(--brume); }
+  .insta-cell:nth-child(4) { background: var(--rouge); color: var(--ivoire); }
+  .insta-cell:nth-child(5) { background: var(--terre); color: var(--nuit); }
+  .insta-cell:nth-child(6) { background: var(--brume); color: var(--bordeaux-doux); }
+  .insta-cell:nth-child(7) { background: var(--ivoire); color: var(--nuit); border: 1px solid var(--brume); }
+  .insta-cell:nth-child(8) { background: var(--bordeaux-doux); color: var(--ivoire); }
+  .insta-cell:nth-child(9) { background: var(--nuit); color: var(--rouge); }
+
+  /* ---- TONE OF VOICE ---- */
+  .tov-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 40px;
+  }
+
+  .tov-card {
+    padding: 30px;
+    border-radius: 4px;
+  }
+
+  .tov-card.do { background: #f0ece5; border-left: 3px solid var(--rouge); }
+  .tov-card.dont { background: #f0ece5; border-left: 3px solid var(--terre); opacity: 0.6; }
+
+  .tov-card h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .tov-card.do h4 { color: var(--rouge); }
+  .tov-card.dont h4 { color: var(--terre); }
+
+  .tov-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--nuit);
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center;
+    padding: 60px 20px;
+    border-top: 1px solid var(--brume);
+  }
+
+  footer p {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terre);
+  }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--rouge);
+    margin: 0 auto;
+    opacity: 0.4;
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 60px 20px; }
+    .logo-grid { grid-template-columns: 1fr; }
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+    .tov-grid { grid-template-columns: 1fr; }
+    .mockup-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logo">Fil Rouge</div>
+  <div class="hero-thread"></div>
+  <div class="hero-tagline">Нить, которая ведёт домой</div>
+  <div class="hero-sub">Brandbook v1.0 &middot; 2026</div>
+</div>
+
+<!-- LOGO VARIANTS -->
+<section>
+  <div class="section-title"><span>01 &mdash; Логотип</span></div>
+
+  <div class="logo-grid">
+    <div class="logo-card light">
+      <div class="logo-wordmark">Fil Rouge</div>
+      <div class="logo-line"></div>
+      <div class="logo-label">На светлом фоне</div>
+    </div>
+
+    <div class="logo-card dark">
+      <div class="logo-wordmark">Fil Rouge</div>
+      <div class="logo-line"></div>
+      <div class="logo-label">На тёмном фоне</div>
+    </div>
+
+    <div class="logo-card rouge">
+      <div class="logo-wordmark">Fil Rouge</div>
+      <div class="logo-line"></div>
+      <div class="logo-label">На фирменном цвете</div>
+    </div>
+
+    <div class="monogram-card">
+      <div class="monogram-circle">
+        <div class="monogram">
+          <span class="letter-f">F</span><span class="letter-r">R</span>
+        </div>
+      </div>
+      <div class="logo-label" style="color: var(--nuit);">Монограмма</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COLORS -->
+<section>
+  <div class="section-title"><span>02 &mdash; Цветовая палитра</span></div>
+
+  <div class="color-grid">
+    <div class="color-swatch swatch-rouge">
+      <div class="color-name">Rouge Profond</div>
+      <div class="color-hex">#8B2635</div>
+    </div>
+    <div class="color-swatch swatch-ivoire">
+      <div class="color-name">Ivoire</div>
+      <div class="color-hex">#F5F0E8</div>
+    </div>
+    <div class="color-swatch swatch-terre">
+      <div class="color-name">Terre</div>
+      <div class="color-hex">#C4A882</div>
+    </div>
+    <div class="color-swatch swatch-nuit">
+      <div class="color-name">Nuit</div>
+      <div class="color-hex">#2C2420</div>
+    </div>
+    <div class="color-swatch swatch-brume">
+      <div class="color-name">Brume</div>
+      <div class="color-hex">#E8DDD4</div>
+    </div>
+    <div class="color-swatch swatch-bordeaux">
+      <div class="color-name">Bordeaux Doux</div>
+      <div class="color-hex">#6B3040</div>
+    </div>
+  </div>
+
+  <div class="color-bar">
+    <div class="bar-ivoire">45%</div>
+    <div class="bar-nuit">20%</div>
+    <div class="bar-terre">15%</div>
+    <div class="bar-rouge">12%</div>
+    <div class="bar-brume">8%</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TYPOGRAPHY -->
+<section>
+  <div class="section-title"><span>03 &mdash; Типографика</span></div>
+
+  <div class="type-section">
+    <div class="type-row">
+      <div class="type-label">Заголовки &mdash; Cormorant Garamond Light</div>
+      <div class="type-display">Некоторые нити не рвутся</div>
+      <div class="type-meta">Cormorant Garamond Light &middot; 56px &middot; Letter-spacing: 0</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-label">Акценты &mdash; Cormorant Garamond Italic</div>
+      <div class="type-display italic">Вещи, в которых ты захочешь встретить ноябрь</div>
+      <div class="type-meta">Cormorant Garamond Light Italic &middot; 56px &middot; Для цитат и настроения</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-label">Основной текст &mdash; Inter Light</div>
+      <div class="type-body">Fil Rouge — это одежда для тех, кто знает, что настоящая красота не кричит. Каждая вещь создана с мыслью о женщине, которая выбирает не тренды, а себя.</div>
+      <div class="type-meta">Inter Light &middot; 16px &middot; Line-height: 1.8</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-label">Альтернативный текст &mdash; Jost Light</div>
+      <div class="type-body-alt">Натуральные ткани, малые тиражи, ручная работа. Мы создаём вещи, которые живут долго и становятся частью вашей истории.</div>
+      <div class="type-meta">Jost Light &middot; 16px &middot; Для упаковки и навигации</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TONE OF VOICE -->
+<section>
+  <div class="section-title"><span>04 &mdash; Голос бренда</span></div>
+
+  <div class="tov-grid">
+    <div class="tov-card do">
+      <h4>Так говорит Fil Rouge</h4>
+      <p>«Вещи, в которых ты захочешь встретить ноябрь»</p>
+      <br>
+      <p>«Ткань, которая помнит тепло»</p>
+      <br>
+      <p>«Это не про моду. Это про тебя»</p>
+    </div>
+    <div class="tov-card dont">
+      <h4>Так не говорит</h4>
+      <p>«Коллекция осень-зима 2026»</p>
+      <br>
+      <p>«Хит продаж! Скидка 50%!»</p>
+      <br>
+      <p>«Будь в тренде этого сезона»</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MOCKUPS -->
+<section>
+  <div class="section-title"><span>05 &mdash; Носители бренда</span></div>
+
+  <div class="mockup-grid">
+    <div class="mockup">
+      <div class="mockup-visual">
+        <div class="label-mockup">
+          <div class="label-text">Fil Rouge</div>
+        </div>
+      </div>
+      <div class="mockup-info">
+        <h4>Тканый лейбл</h4>
+        <p>Вшивается в горловину или боковой шов</p>
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-visual">
+        <div class="hangtag">
+          <div class="tag-brand">Fil Rouge</div>
+          <div class="tag-line"></div>
+          <div class="tag-price">$89</div>
+        </div>
+      </div>
+      <div class="mockup-info">
+        <h4>Бирка (hangtag)</h4>
+        <p>Матовый картон, тиснение логотипа</p>
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-visual">
+        <div class="shopper">
+          <div class="shopper-text">Fil Rouge</div>
+        </div>
+      </div>
+      <div class="mockup-info">
+        <h4>Шоппер</h4>
+        <p>Крафт-бумага, цвет Ivoire, логотип Rouge</p>
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-visual">
+        <div class="bcard">
+          <div class="bc-brand">Fil Rouge</div>
+          <div class="bc-line"></div>
+          <div class="bc-info">@filrouge.by &middot; Minsk, Belarus</div>
+        </div>
+      </div>
+      <div class="mockup-info">
+        <h4>Визитка</h4>
+        <p>Тёмный фон Nuit, акцент Rouge</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INSTAGRAM -->
+<section>
+  <div class="section-title"><span>06 &mdash; Instagram сетка</span></div>
+
+  <div class="insta-grid">
+    <div class="insta-cell">деталь<br>ткани</div>
+    <div class="insta-cell">образ<br>на модели</div>
+    <div class="insta-cell">цитата<br>бренда</div>
+    <div class="insta-cell">процесс<br>пошива</div>
+    <div class="insta-cell">флетлей<br>вещи</div>
+    <div class="insta-cell">текстура<br>и фактура</div>
+    <div class="insta-cell">вдохновение</div>
+    <div class="insta-cell">образ<br>в интерьере</div>
+    <div class="insta-cell">история<br>бренда</div>
+  </div>
+</section>
+
+<footer>
+  <p>Fil Rouge &middot; Brandbook v1.0 &middot; 2026</p>
+</footer>
+
+</body>
+</html>

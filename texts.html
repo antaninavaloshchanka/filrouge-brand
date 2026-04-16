@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fil Rouge — Тексты бренда</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rouge: #8B2635;
+    --ivoire: #F5F0E8;
+    --terre: #C4A882;
+    --nuit: #2C2420;
+    --brume: #E8DDD4;
+    --bordeaux-doux: #6B3040;
+  }
+
+  body {
+    background: var(--ivoire);
+    color: var(--nuit);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    padding: 60px 20px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .page-header {
+    text-align: center;
+    margin-bottom: 80px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--brume);
+  }
+
+  .page-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 6vw, 72px);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--nuit);
+    margin-bottom: 8px;
+  }
+
+  .page-header .thread {
+    width: 120px;
+    height: 1.5px;
+    background: var(--rouge);
+    margin: 16px auto;
+  }
+
+  .page-header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--bordeaux-doux);
+  }
+
+  .page-header .sub {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terre);
+    margin-top: 30px;
+  }
+
+  /* VARIANTS */
+  .variants {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  @media (max-width: 900px) {
+    .variants { grid-template-columns: 1fr; }
+  }
+
+  .variant {
+    background: #FDFBF7;
+    border: 1px solid var(--brume);
+    border-radius: 4px;
+    padding: 50px 40px;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .variant:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(139, 38, 53, 0.08);
+  }
+
+  .variant-number {
+    position: absolute;
+    top: -16px;
+    left: 30px;
+    background: var(--rouge);
+    color: var(--ivoire);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+  }
+
+  .variant-mood {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terre);
+    margin-bottom: 8px;
+  }
+
+  .variant-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 28px;
+    color: var(--nuit);
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--brume);
+  }
+
+  .block {
+    margin-bottom: 30px;
+  }
+
+  .block:last-child { margin-bottom: 0; }
+
+  .block-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rouge);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .block-label::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: var(--rouge);
+  }
+
+  .slogan {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.4;
+    color: var(--bordeaux-doux);
+  }
+
+  .text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--nuit);
+  }
+
+  .text-list {
+    list-style: none;
+  }
+
+  .text-list li {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--nuit);
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--brume);
+  }
+
+  .text-list li:last-child { border-bottom: none; }
+
+  .text-list li::before {
+    content: '— ';
+    color: var(--rouge);
+  }
+
+  /* FOOTER */
+  .footer-cta {
+    text-align: center;
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid var(--brume);
+  }
+
+  .footer-cta p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--bordeaux-doux);
+    margin-bottom: 16px;
+  }
+
+  .footer-cta .meta {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terre);
+  }
+
+  .nav-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--rouge);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rouge);
+    padding-bottom: 2px;
+  }
+
+  .nav-link:hover { color: var(--bordeaux-doux); }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="page-header">
+    <h1>Fil Rouge</h1>
+    <div class="thread"></div>
+    <p>Три варианта текстовок бренда</p>
+    <div class="sub">Выберите один — или возьмите лучшее из каждого</div>
+  </div>
+
+  <div class="variants">
+
+    <!-- VARIANT 1: ПОЭТИЧНЫЙ -->
+    <div class="variant">
+      <div class="variant-number">1</div>
+      <div class="variant-mood">Поэтичный · Романтика</div>
+      <div class="variant-name">«Нити памяти»</div>
+
+      <div class="block">
+        <div class="block-label">Слоган</div>
+        <div class="slogan">«Нить, которая ведёт домой»</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Манифест</div>
+        <div class="text">Каждая женщина несёт в себе нить — невидимую, тёплую, тонкую. Она ведёт сквозь годы, сквозь города, сквозь людей. Fil Rouge шьёт одежду по этой нити. Чтобы вы всегда знали, кто вы. И чтобы те, кто рядом, узнавали вас.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Фразы для соцсетей</div>
+        <ul class="text-list">
+          <li>Платье, которое помнит твоё лето</li>
+          <li>Ткань, в которой живёт тишина</li>
+          <li>Не одежда — продолжение тебя</li>
+          <li>Нить тоньше волоса, крепче времени</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-label">О ком этот вариант</div>
+        <div class="text" style="font-style: italic; color: var(--bordeaux-doux);">Для женщин, которые любят писать письма от руки, заваривать чай в керамике и читать стихи по утрам.</div>
+      </div>
+    </div>
+
+    <!-- VARIANT 2: УВЕРЕННЫЙ -->
+    <div class="variant">
+      <div class="variant-number">2</div>
+      <div class="variant-mood">Уверенный · Современный</div>
+      <div class="variant-name">«Своя нить»</div>
+
+      <div class="block">
+        <div class="block-label">Слоган</div>
+        <div class="slogan">«Веди свою нить»</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Манифест</div>
+        <div class="text">Fil Rouge — для женщин, которые перестали догонять моду. Вы выбрали свой темп, свою линию, свой характер. Мы шьём вещи, которые не спорят с вами — они вас слышат. Малые тиражи. Натуральные ткани. Никакой суеты.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Фразы для соцсетей</div>
+        <ul class="text-list">
+          <li>Тренды проходят. Стиль остаётся</li>
+          <li>Не для всех. Для своих</li>
+          <li>Сшито однажды — носится годами</li>
+          <li>Ваш гардероб знает вас лучше зеркала</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-label">О ком этот вариант</div>
+        <div class="text" style="font-style: italic; color: var(--bordeaux-doux);">Для женщин, которые принимают решения сами, путешествуют налегке и не объясняют свой выбор.</div>
+      </div>
+    </div>
+
+    <!-- VARIANT 3: ТЁПЛЫЙ -->
+    <div class="variant">
+      <div class="variant-number">3</div>
+      <div class="variant-mood">Тёплый · Душевный</div>
+      <div class="variant-name">«Связаны вручную»</div>
+
+      <div class="block">
+        <div class="block-label">Слоган</div>
+        <div class="slogan">«Сшито с теплом руки»</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Манифест</div>
+        <div class="text">У каждой вещи Fil Rouge есть имя и есть история. Мы знаем, из какого льна сшита блузка и сколько раз была подколота юбка, прежде чем сесть как надо. В наших ателье в Минске работают пять женщин — и каждая шьёт так, будто шьёт для подруги.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Фразы для соцсетей</div>
+        <ul class="text-list">
+          <li>Здравствуй. Это твоя новая любимая вещь</li>
+          <li>Ткань, в которую хочется завернуться, как в одеяло</li>
+          <li>Шили — думали о тебе</li>
+          <li>Маленький бренд из Минска. С большой душой</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="block-label">О ком этот вариант</div>
+        <div class="text" style="font-style: italic; color: var(--bordeaux-doux);">Для женщин, которые ценят знакомства с людьми, помнят имена и любят возвращаться в любимые места.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-cta">
+    <p>«Какой из вариантов звучит как ваш бренд?»</p>
+    <div class="meta">Fil Rouge · Brandbook · Тексты v1.0 · 2026</div>
+    <div><a href="/" class="nav-link">← вернуться к визуалу брендбука</a></div>
+  </div>
+
+</div>
+
+</body>
+</html>
