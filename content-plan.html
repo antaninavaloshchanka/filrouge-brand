@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fil Rouge — Контент-план · Май 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rouge: #8B2635;
+    --ivoire: #F5F0E8;
+    --terre: #C4A882;
+    --nuit: #2C2420;
+    --brume: #E8DDD4;
+    --bordeaux: #6B3040;
+    --success: #5a8a5a;
+  }
+
+  body {
+    background: var(--ivoire);
+    color: var(--nuit);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ---- HEADER ---- */
+  .header {
+    text-align: center;
+    padding: 50px 20px 30px;
+    border-bottom: 1px solid var(--brume);
+  }
+
+  .header-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 36px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--nuit);
+  }
+
+  .header-line {
+    width: 80px;
+    height: 1.5px;
+    background: var(--rouge);
+    margin: 10px auto;
+  }
+
+  .header-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--bordeaux);
+  }
+
+  .header-meta {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terre);
+    margin-top: 12px;
+  }
+
+  /* ---- NAV ---- */
+  .nav {
+    position: sticky;
+    top: 0;
+    background: var(--ivoire);
+    border-bottom: 1px solid var(--brume);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    overflow-x: auto;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    padding: 14px 20px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terre);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover { color: var(--nuit); }
+  .nav-btn.active {
+    color: var(--rouge);
+    border-bottom-color: var(--rouge);
+    font-weight: 400;
+  }
+
+  /* ---- SECTIONS ---- */
+  .content { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terre);
+    margin: 50px 0 30px;
+  }
+
+  .section-title span {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rouge);
+  }
+
+  .week-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 28px;
+    color: var(--nuit);
+    margin-bottom: 8px;
+  }
+
+  .week-subtitle {
+    font-size: 13px;
+    color: var(--terre);
+    margin-bottom: 40px;
+  }
+
+  /* ---- POST CARD ---- */
+  .post-card {
+    background: #FDFBF7;
+    border: 1px solid var(--brume);
+    border-radius: 6px;
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+
+  .post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--brume);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .post-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--nuit);
+  }
+
+  .post-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 400;
+  }
+
+  .tag-type {
+    background: var(--rouge);
+    color: var(--ivoire);
+  }
+
+  .tag-format {
+    background: var(--brume);
+    color: var(--nuit);
+  }
+
+  .post-body { padding: 20px; }
+
+  .post-theme {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--bordeaux);
+    margin-bottom: 16px;
+  }
+
+  /* Caption block */
+  .caption-block {
+    position: relative;
+    background: var(--ivoire);
+    border: 1px solid var(--brume);
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .caption-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terre);
+    margin-bottom: 10px;
+  }
+
+  .caption-text {
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-line;
+    color: var(--nuit);
+  }
+
+  .caption-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--brume);
+  }
+
+  .char-count {
+    font-size: 11px;
+    color: var(--terre);
+  }
+
+  .copy-btn {
+    background: var(--nuit);
+    color: var(--ivoire);
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .copy-btn:hover { background: var(--rouge); }
+  .copy-btn.copied {
+    background: var(--success);
+  }
+
+  /* Photo brief */
+  .photo-brief {
+    background: var(--brume);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+
+  .photo-brief-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bordeaux);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .photo-brief ol {
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--nuit);
+  }
+
+  .photo-brief li { margin-bottom: 4px; }
+
+  /* Hashtag block */
+  .hashtag-block {
+    background: var(--ivoire);
+    border: 1px dashed var(--terre);
+    border-radius: 4px;
+    padding: 14px 20px;
+    position: relative;
+  }
+
+  .hashtag-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terre);
+    margin-bottom: 6px;
+  }
+
+  .hashtag-text {
+    font-size: 12px;
+    color: var(--bordeaux);
+    line-height: 1.6;
+    word-break: break-word;
+  }
+
+  .hashtag-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+
+  /* ---- CHECKLIST ---- */
+  .checklist {
+    list-style: none;
+    margin-top: 20px;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--brume);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .checklist input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border: 1.5px solid var(--terre);
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 1px;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .checklist input[type="checkbox"]:checked {
+    background: var(--rouge);
+    border-color: var(--rouge);
+  }
+
+  .checklist input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 5.5px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid var(--ivoire);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .checklist input[type="checkbox"]:checked + span {
+    text-decoration: line-through;
+    color: var(--terre);
+  }
+
+  .check-date {
+    font-size: 11px;
+    color: var(--terre);
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ---- PROFILE SECTION ---- */
+  .profile-mockup {
+    background: #FDFBF7;
+    border: 1px solid var(--brume);
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 360px;
+    margin: 20px 0;
+  }
+
+  .profile-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--nuit);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--ivoire);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  .profile-handle {
+    font-weight: 400;
+    font-size: 15px;
+  }
+
+  .profile-stats {
+    font-size: 12px;
+    color: var(--terre);
+    margin-top: 2px;
+  }
+
+  .profile-bio {
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-line;
+    padding: 12px 0;
+    border-top: 1px solid var(--brume);
+  }
+
+  .profile-bio strong {
+    font-weight: 500;
+  }
+
+  /* ---- STORIES TABLE ---- */
+  .stories-grid {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    margin-top: 20px;
+  }
+
+  .stories-grid .day, .stories-grid .idea {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--brume);
+    font-size: 13px;
+  }
+
+  .stories-grid .day {
+    font-weight: 400;
+    color: var(--bordeaux);
+    background: rgba(139, 38, 53, 0.03);
+  }
+
+  .stories-grid .idea {
+    color: var(--nuit);
+  }
+
+  /* ---- HASHTAG TEMPLATES ---- */
+  .ht-card {
+    background: #FDFBF7;
+    border: 1px solid var(--brume);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+
+  .ht-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--rouge);
+    margin-bottom: 4px;
+  }
+
+  .ht-desc {
+    font-size: 11px;
+    color: var(--terre);
+    margin-bottom: 10px;
+  }
+
+  .ht-tags {
+    font-size: 12px;
+    color: var(--bordeaux);
+    line-height: 1.7;
+    word-break: break-word;
+    background: var(--ivoire);
+    padding: 10px 14px;
+    border-radius: 4px;
+  }
+
+  .ht-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+
+  /* ---- TOAST ---- */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--nuit);
+    color: var(--ivoire);
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-size: 13px;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ---- PROGRESS ---- */
+  .progress-bar {
+    background: var(--brume);
+    height: 6px;
+    border-radius: 3px;
+    margin: 20px 0 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--rouge);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .progress-text {
+    font-size: 12px;
+    color: var(--terre);
+    text-align: right;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 1px solid var(--brume);
+    margin-top: 60px;
+  }
+
+  footer p {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terre);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 600px) {
+    .header { padding: 30px 16px 20px; }
+    .header-logo { font-size: 28px; }
+    .nav-btn { padding: 12px 14px; font-size: 11px; }
+    .post-body { padding: 16px; }
+    .caption-block { padding: 14px; }
+    .post-header { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">Fil Rouge</div>
+  <div class="header-line"></div>
+  <div class="header-sub">Контент-план</div>
+  <div class="header-meta">Май 2026 &middot; 9 постов &middot; @filrouge</div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-btn active" onclick="showTab('week1')">Неделя 1</button>
+  <button class="nav-btn" onclick="showTab('week2')">Неделя 2</button>
+  <button class="nav-btn" onclick="showTab('week3')">Неделя 3</button>
+  <button class="nav-btn" onclick="showTab('hashtags')">Хэштеги</button>
+  <button class="nav-btn" onclick="showTab('stories')">Сторис</button>
+  <button class="nav-btn" onclick="showTab('checklist')">Чек-лист</button>
+</div>
+
+<div class="content">
+
+<!-- ==================== WEEK 1 ==================== -->
+<div id="week1" class="tab-content active">
+
+  <div class="section-title"><span>Неделя 1</span></div>
+  <div class="week-title">Знакомство</div>
+  <div class="week-subtitle">13 — 17 мая &middot; первые посты, запуск аккаунта</div>
+
+  <!-- POST 1 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-date">Вт, 13 мая &middot; 19:00</div>
+      <div class="post-tags">
+        <span class="tag tag-type">История</span>
+        <span class="tag tag-format">Карусель</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <div class="post-theme">Кто я</div>
+
+      <div class="photo-brief">
+        <div class="photo-brief-label">&#128247; Что снять</div>
+        <ol>
+          <li>Селфи за рабочим столом с эскизами (тёплый свет, без фильтров)</li>
+          <li>Руки на кальке или выкройке крупным планом</li>
+          <li>Рабочее место сверху: стол, ножницы, карандаши, ткань</li>
+          <li>Любое фото из «прошлой жизни» — офис, деловой стиль</li>
+          <li>Опционально: ты с блокнотом у окна</li>
+        </ol>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-label">Подпись к посту</div>
+        <div class="caption-text" id="caption-1">Два года назад я сидела в банке и рисовала выкройки на обеденном перерыве.
+
+Раскладывала кальку на столе переговоров, пока коллеги ходили за кофе. Прятала эскизы в папку «Кредитные заявки». Гуглила ткани между совещаниями.
+
+Все думали — хобби.
+Я знала — это то, ради чего я однажды встану и уйду.
+
+Я ушла. Отучилась два года на конструктора-модельера. И сейчас создаю свой бренд женской одежды — Fil Rouge.
+
+Это аккаунт про путь. Про ткани, эскизы, ошибки и первую коллекцию, которой ещё нет — но она будет.
+
+Если тебе интересно наблюдать, как бренд рождается с нуля — оставайся. Здесь будет честно &#x1F90D;</div>
+        <div class="caption-footer">
+          <span class="char-count">592 символа</span>
+          <button class="copy-btn" onclick="copyText('caption-1', this)">Копировать</button>
+        </div>
+      </div>
+
+      <div class="hashtag-block">
+        <div class="hashtag-label">Хэштеги (в первый комментарий)</div>
+        <div class="hashtag-text" id="ht-1">#filrouge #филруж #своябренд #дизайнеродежды #путьдизайнера #женскийбизнес #своёдело #изидеивбренд #историябренда #беларусь #гомель #модабеларусь</div>
+        <div class="hashtag-footer">
+          <button class="copy-btn" onclick="copyText('ht-1', this)">Копировать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 2 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-date">Чт, 15 мая &middot; 19:00</div>
+      <div class="post-tags">
+        <span class="tag tag-type">История</span>
+        <span class="tag tag-format">Фото</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <div class="post-theme">Почему Fil Rouge</div>
+
+      <div class="photo-brief">
+        <div class="photo-brief-label">&#128247; Что снять</div>
+        <ol>
+          <li>Красная нить или бордовая лента на светлом фоне (лён, дерево, мрамор)</li>
+          <li>Минимализм: одна нить на светлой поверхности, мягкий свет из окна</li>
+          <li>Вариант: рука, держащая красную нить между пальцами</li>
+        </ol>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-label">Подпись к посту</div>
+        <div class="caption-text" id="caption-2">Fil Rouge — по-французски «красная нить».
+
+Есть восточная легенда: невидимая красная нить связывает людей, которым суждено встретиться. Она тянется, запутывается, но никогда не рвётся.
+
+Мне нравится думать, что между дизайнером и той, кто наденет вещь — тоже есть нить. Невидимая. Но ты чувствуешь: эта вещь — твоя.
+
+Fil Rouge — про эту связь. Про одежду, которая не кричит, а тихо говорит: «Я тебя нашла».</div>
+        <div class="caption-footer">
+          <span class="char-count">446 символов</span>
+          <button class="copy-btn" onclick="copyText('caption-2', this)">Копировать</button>
+        </div>
+      </div>
+
+      <div class="hashtag-block">
+        <div class="hashtag-label">Хэштеги (в первый комментарий)</div>
+        <div class="hashtag-text" id="ht-2">#filrouge #филруж #своябренд #дизайнеродежды #путьдизайнера #женскийбизнес #своёдело #изидеивбренд #историябренда #беларусь #гомель #модабеларусь</div>
+        <div class="hashtag-footer">
+          <button class="copy-btn" onclick="copyText('ht-2', this)">Копировать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 3 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-date">Сб, 17 мая &middot; 11:00</div>
+      <div class="post-tags">
+        <span class="tag tag-type">Вещь</span>
+        <span class="tag tag-format">Карусель</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <div class="post-theme">Мудборд</div>
+
+      <div class="photo-brief">
+        <div class="photo-brief-label">&#128247; Что снять</div>
+        <ol>
+          <li>Мудборд в Canva/Pinterest: 6–9 картинок — силуэты, ткани, интерьеры, фактуры</li>
+          <li>Крупный план фактур: лён, шерсть — предметы тёплых оттенков</li>
+          <li>Палитра: предметы в цветах бренда (бордовая помада, молочная бумага, бежевый камень)</li>
+          <li>Детали вдохновения: чашка кофе на ткани, сухоцветы, старая книга</li>
+          <li>Опционально: Pinterest-доска на экране ноутбука</li>
+        </ol>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-label">Подпись к посту</div>
+        <div class="caption-text" id="caption-3">Коллекция начинается не с ткани. А с ощущения.
+
+Тёплый, но не жаркий. Мягкий, но не рыхлый. Женственный, но без оборок.
+
+Я неделю собирала этот мудборд — картинки, фактуры, цвета. Вычёркивала всё, что «красиво, но не моё». Осталось то, от чего не отвести глаз и не хочется.
+
+Бордовый. Молочный. Карамель. Тёплое дерево.
+
+Это палитра Fil Rouge. Из неё вырастет первая коллекция — жакет, юбка, платье, брюки, блузка. Пять вещей, которые дружат между собой.
+
+Листай — покажу, что вижу, когда закрываю глаза и думаю о ней &#x2728;</div>
+        <div class="caption-footer">
+          <span class="char-count">530 символов</span>
+          <button class="copy-btn" onclick="copyText('caption-3', this)">Копировать</button>
+        </div>
+      </div>
+
+      <div class="hashtag-block">
+        <div class="hashtag-label">Хэштеги (в первый комментарий)</div>
+        <div class="hashtag-text" id="ht-3">#filrouge #филруж #дизайнеродежды #женскаяодежда #деловойстиль #ткани #швейноедело #ручнаяработа #капсульныйгардероб #женственныйстиль #беларусь #гомель</div>
+        <div class="hashtag-footer">
+          <button class="copy-btn" onclick="copyText('ht-3', this)">Копировать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== WEEK 2 ==================== -->
+<div id="week2" class="tab-content">
+
+  <div class="section-title"><span>Неделя 2</span></div>
+  <div class="week-title">Процесс</div>
+  <div class="week-subtitle">20 — 24 мая &middot; ткани, эскизы, первый диалог с аудиторией</div>
+
+  <!-- POST 4 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-date">Вт, 20 мая &middot; 19:00</div>
+      <div class="post-tags">
+        <span class="tag tag-type">Вещь</span>
+        <span class="tag tag-format">Карусель</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <div class="post-theme">Ткани</div>
+
+      <div class="photo-brief">
+        <div class="photo-brief-label">&#128247; Что снять</div>
+        <ol>
+          <li>Рулоны тканей в магазине — тёплые оттенки (бежевый, молочный, бордо)</li>
+          <li>Крупный план фактуры: шерсть или костюмная ткань с текстурой</li>
+          <li>Рука трогает ткань, пропускает между пальцами</li>
+          <li>Ткань у окна — свет проходит сквозь неё</li>
+          <li>Образцы ткани рядом с палитрой бренда на столе</li>
+        </ol>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-label">Подпись к посту</div>
+        <div class="caption-text" id="caption-4">Ткань нужно слушать руками.
+
+Серьёзно. Можно смотреть на фото, читать состав, сравнивать цены — но пока не потрогаешь, не поймёшь.
+
+Эта костюмная шерсть с эластаном — мягкая, но держит форму. Не мнётся в сумке. Не блестит дёшево. Не колется.
+
+Я перебрала двадцать вариантов, чтобы найти три. Потому что ткань — это не просто материал. Это то, как вещь будет жить на тебе. Садиться по фигуре, двигаться, дышать.
+
+Первая коллекция Fil Rouge будет из тканей, которые прошли мой тест на «хочется трогать снова».</div>
+        <div class="caption-footer">
+          <span class="char-count">519 символов</span>
+          <button class="copy-btn" onclick="copyText('caption-4', this)">Копировать</button>
+        </div>
+      </div>
+
+      <div class="hashtag-block">
+        <div class="hashtag-label">Хэштеги (в первый комментарий)</div>
+        <div class="hashtag-text" id="ht-4">#filrouge #филруж #дизайнеродежды #женскаяодежда #деловойстиль #ткани #швейноедело #ручнаяработа #капсульныйгардероб #женственныйстиль #беларусь #гомель</div>
+        <div class="hashtag-footer">
+          <button class="copy-btn" onclick="copyText('ht-4', this)">Копировать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 5 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-date">Чт, 22 мая &middot; 19:00</div>
+      <div class="post-tags">
+        <span class="tag tag-type">Вещь</span>
+        <span class="tag tag-format">Фото</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <div class="post-theme">Первые эскизы</div>
+
+      <div class="photo-brief">
+        <div class="photo-brief-label">&#128247; Что снять</div>
+        <ol>
+          <li>Нарисуй 2–3 наброска силуэтов (жакет, платье, юбка) на белой бумаге</li>
+          <li>Лист с эскизами на деревянном столе, рядом карандаш и кусочек ткани</li>
+          <li>Вариант: рука с карандашом рисует линию</li>
+          <li>Свет — дневной, из окна</li>
+        </ol>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-label">Подпись к посту</div>
+        <div class="caption-text" id="caption-5">Вот так выглядит платье, которого ещё нет.
+
+Карандаш, бумага, линия. Потом ещё одна. Потом стираешь и рисуешь заново — потому что плечо не то, длина не та, пропорция мимо.
+
+Эскиз — это не красивая картинка для Instagram. Это разговор с будущей вещью. Ты спрашиваешь: «Какой ты хочешь быть?» И она постепенно отвечает.
+
+Пять вещей. Пять разговоров. Скоро покажу ближе &#x1FAA1;</div>
+        <div class="caption-footer">
+          <span class="char-count">393 символа</span>
+          <button class="copy-btn" onclick="copyText('caption-5', this)">Копировать</button>
+        </div>
+      </div>
+
+      <div class="hashtag-block">
+        <div class="hashtag-label">Хэштеги (в первый комментарий)</div>
+        <div class="hashtag-text" id="ht-5">#filrouge #филруж #дизайнеродежды #женскаяодежда #деловойстиль #ткани #швейноедело #ручнаяработа #капсульныйгардероб #женственныйстиль #беларусь #гомель</div>
+        <div class="hashtag-footer">
+          <button class="copy-btn" onclick="copyText('ht-5', this)">Копировать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 6 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-date">Сб, 24 мая &middot; 11:00</div>
+      <div class="post-tags">
+        <span class="tag tag-type">Вовлечение</span>
+        <span class="tag tag-format">Фото</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <div class="post-theme">Вопрос к аудитории</div>
+
+      <div class="photo-brief">
+        <div class="photo-brief-label">&#128247; Что снять</div>
+        <ol>
+          <li>Два варианта рядом — в Canva или от руки</li>
+          <li>Слева: мягкий жакет с округлыми плечами</li>
+          <li>Справа: структурный жакет с чёткой линией плеча</li>
+          <li>Или: два кусочка ткани (мягкая vs. плотная) с подписями «А» и «Б»</li>
+        </ol>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-label">Подпись к посту</div>
+        <div class="caption-text" id="caption-6">Жакет с мягкими плечами или с чёткой линией?
+
+Я проектирую жакет для первой коллекции и стою на развилке.
+
+Мягкие плечи — когда хочется обнять себя.
+Чёткие плечи — когда хочется, чтобы мир подвинулся.
+
+Оба варианта — про силу. Просто разную.
+
+Мне правда важно услышать тебя. Ты — А или Б? &#x2B07;&#xFE0F;</div>
+        <div class="caption-footer">
+          <span class="char-count">310 символов</span>
+          <button class="copy-btn" onclick="copyText('caption-6', this)">Копировать</button>
+        </div>
+      </div>
+
+      <div class="hashtag-block">
+        <div class="hashtag-label">Хэштеги (в первый комментарий)</div>
+        <div class="hashtag-text" id="ht-6">#filrouge #филруж #женскаяодежда #стиль #модныйобраз #деловойстиль #гардероб #чтоносить #женственность #беларусь #гомель #модабеларусь</div>
+        <div class="hashtag-footer">
+          <button class="copy-btn" onclick="copyText('ht-6', this)">Копировать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== WEEK 3 ==================== -->
+<div id="week3" class="tab-content">
+
+  <div class="section-title"><span>Неделя 3</span></div>
+  <div class="week-title">Движение</div>
+  <div class="week-subtitle">27 — 31 мая &middot; ателье, палитра, итоги месяца</div>
+
+  <!-- POST 7 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-date">Вт, 27 мая &middot; 19:00</div>
+      <div class="post-tags">
+        <span class="tag tag-type">История</span>
+        <span class="tag tag-format">Карусель / Рилс</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <div class="post-theme">Встреча с ателье</div>
+
+      <div class="photo-brief">
+        <div class="photo-brief-label">&#128247; Что снять</div>
+        <ol>
+          <li>Дорога / вход в ателье</li>
+          <li>Швейные машинки, манекены, атмосфера мастерской</li>
+          <li>Твои эскизы разложены на столе мастера</li>
+          <li>Руки обсуждают выкройку — ты и мастер над чертежом</li>
+          <li>Образцы тканей в мастерской</li>
+          <li>Для рилс: 15–20 сек видео с лёгкой музыкой</li>
+        </ol>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-label">Подпись к посту</div>
+        <div class="caption-text" id="caption-7">Сегодня мои эскизы впервые увидел кто-то кроме меня.
+
+Принесла папку в ателье. Разложила на столе. И замерла — как будто показала дневник.
+
+Мастер взяла листы, повертела, сказала: «Ну давай разбираться». Без восторгов, без критики — по делу. И я выдохнула.
+
+Мы обсудили крой, припуски, особенности ткани. Где-то я мечтала — она приземляла. Где-то она предлагала — я сомневалась.
+
+Это и есть рождение вещи. Не красивый момент «вдохновения» — а два человека над столом, которые решают, каким будет шов.
+
+Первая коллекция Fil Rouge перешла из блокнота в руки мастера. И это, кажется, самый важный день за последние два года.</div>
+        <div class="caption-footer">
+          <span class="char-count">636 символов</span>
+          <button class="copy-btn" onclick="copyText('caption-7', this)">Копировать</button>
+        </div>
+      </div>
+
+      <div class="hashtag-block">
+        <div class="hashtag-label">Хэштеги (в первый комментарий)</div>
+        <div class="hashtag-text" id="ht-7">#filrouge #филруж #своябренд #дизайнеродежды #путьдизайнера #женскийбизнес #своёдело #изидеивбренд #историябренда #беларусь #гомель #модабеларусь</div>
+        <div class="hashtag-footer">
+          <button class="copy-btn" onclick="copyText('ht-7', this)">Копировать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 8 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-date">Чт, 29 мая &middot; 19:00</div>
+      <div class="post-tags">
+        <span class="tag tag-type">Вещь</span>
+        <span class="tag tag-format">Карусель</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <div class="post-theme">Палитра бренда</div>
+
+      <div class="photo-brief">
+        <div class="photo-brief-label">&#128247; Что снять</div>
+        <ol>
+          <li>Флетлей предметов в цветах бренда: бордовая лента, молочная бумага, бежевый камень, тёмное дерево</li>
+          <li>Мазки краски или тени на бумаге в 4 цветах палитры</li>
+          <li>Каждый цвет отдельно с названием (Canva: квадрат + «Rouge Profond»)</li>
+          <li>Все 4 цвета вместе — палитра</li>
+          <li>Опционально: ткани в этих оттенках рядом друг с другом</li>
+        </ol>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-label">Подпись к посту</div>
+        <div class="caption-text" id="caption-8">Красный, от которого не хочется отвести глаз.
+
+У Fil Rouge четыре цвета. У каждого — имя и характер.
+
+Rouge Profond — глубокий бордовый. Та самая красная нить. Не кричит — притягивает.
+
+Ivoire — тёплый молочный. Не белый, а именно молочный, как утренний свет в мае.
+
+Terre — карамель. Земля, тепло, кожа.
+
+Nuit — почти чёрный, но тёплый. Как вечер, который не хочется заканчивать.
+
+Эти четверо — основа всего: одежды, упаковки, этого аккаунта. Они не спорят, а разговаривают. Как хороший гардероб — всё подходит ко всему.</div>
+        <div class="caption-footer">
+          <span class="char-count">506 символов</span>
+          <button class="copy-btn" onclick="copyText('caption-8', this)">Копировать</button>
+        </div>
+      </div>
+
+      <div class="hashtag-block">
+        <div class="hashtag-label">Хэштеги (в первый комментарий)</div>
+        <div class="hashtag-text" id="ht-8">#filrouge #филруж #дизайнеродежды #женскаяодежда #деловойстиль #ткани #швейноедело #ручнаяработа #капсульныйгардероб #женственныйстиль #беларусь #гомель</div>
+        <div class="hashtag-footer">
+          <button class="copy-btn" onclick="copyText('ht-8', this)">Копировать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 9 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-date">Сб, 31 мая &middot; 11:00</div>
+      <div class="post-tags">
+        <span class="tag tag-type">История</span>
+        <span class="tag tag-format">Фото</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <div class="post-theme">Итоги мая</div>
+
+      <div class="photo-brief">
+        <div class="photo-brief-label">&#128247; Что снять</div>
+        <ol>
+          <li>Флетлей «путь за месяц»: блокнот, эскизы, образцы тканей, красная нить, карандаши</li>
+          <li>Всё что накопилось за май — на деревянном столе, тёплый свет</li>
+          <li>Или: простое селфи у окна с искренним выражением</li>
+        </ol>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-label">Подпись к посту</div>
+        <div class="caption-text" id="caption-9">Месяц назад здесь ничего не было. Только идея и блокнот.
+
+За май:
+— создала аккаунт и написала первый пост, сжимая телефон от волнения
+— показала эскизы впервые не только зеркалу
+— нашла ателье и поняла, что мои рисунки можно превратить в вещи
+— выбрала ткани, которые хочется трогать
+— познакомилась с вами
+
+Fil Rouge пока не бренд. Он — обещание. Себе и тем, кто будет носить эти вещи.
+
+В июне — первые лекала и крой. Коллекция перестанет быть только на бумаге.
+
+Спасибо, что наблюдаете. Это правда важно &#x1F90D;</div>
+        <div class="caption-footer">
+          <span class="char-count">496 символов</span>
+          <button class="copy-btn" onclick="copyText('caption-9', this)">Копировать</button>
+        </div>
+      </div>
+
+      <div class="hashtag-block">
+        <div class="hashtag-label">Хэштеги (в первый комментарий)</div>
+        <div class="hashtag-text" id="ht-9">#filrouge #филруж #своябренд #дизайнеродежды #путьдизайнера #женскийбизнес #своёдело #изидеивбренд #историябренда #беларусь #гомель #модабеларусь</div>
+        <div class="hashtag-footer">
+          <button class="copy-btn" onclick="copyText('ht-9', this)">Копировать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== HASHTAGS ==================== -->
+<div id="hashtags" class="tab-content">
+
+  <div class="section-title"><span>Шаблоны хэштегов</span></div>
+  <p style="font-size: 13px; color: var(--terre); margin-bottom: 30px;">
+    10–15 хэштегов на пост. Вставляй в первый комментарий сразу после публикации. Чередуй шаблоны.
+  </p>
+
+  <div class="ht-card">
+    <div class="ht-name">A — История / Личное</div>
+    <div class="ht-desc">Посты 1, 2, 7, 9 &middot; путь дизайнера, бренд, философия</div>
+    <div class="ht-tags" id="ht-tpl-a">#filrouge #филруж #своябренд #дизайнеродежды #путьдизайнера #женскийбизнес #своёдело #изидеивбренд #историябренда #беларусь #гомель #модабеларусь</div>
+    <div class="ht-footer">
+      <button class="copy-btn" onclick="copyText('ht-tpl-a', this)">Копировать</button>
+    </div>
+  </div>
+
+  <div class="ht-card">
+    <div class="ht-name">B — Вещь / Процесс</div>
+    <div class="ht-desc">Посты 3, 4, 5, 8 &middot; ткани, эскизы, палитра, мудборд</div>
+    <div class="ht-tags" id="ht-tpl-b">#filrouge #филруж #дизайнеродежды #женскаяодежда #деловойстиль #ткани #швейноедело #ручнаяработа #капсульныйгардероб #женственныйстиль #беларусь #гомель</div>
+    <div class="ht-footer">
+      <button class="copy-btn" onclick="copyText('ht-tpl-b', this)">Копировать</button>
+    </div>
+  </div>
+
+  <div class="ht-card">
+    <div class="ht-name">C — Вовлечение</div>
+    <div class="ht-desc">Пост 6 &middot; вопросы, опросы, мнения</div>
+    <div class="ht-tags" id="ht-tpl-c">#filrouge #филруж #женскаяодежда #стиль #модныйобраз #деловойстиль #гардероб #чтоносить #женственность #беларусь #гомель #модабеларусь</div>
+    <div class="ht-footer">
+      <button class="copy-btn" onclick="copyText('ht-tpl-c', this)">Копировать</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== STORIES ==================== -->
+<div id="stories" class="tab-content">
+
+  <div class="section-title"><span>Идеи для сторис</span></div>
+  <p style="font-size: 13px; color: var(--terre); margin-bottom: 20px;">
+    1–3 сторис в день, лёгкий контент без подготовки. Снимай на телефон, без обработки.
+  </p>
+
+  <div class="stories-grid">
+    <div class="day">Пн</div><div class="idea">Утренний кофе + «С добрым утром от Fil Rouge» на фоне Brume</div>
+    <div class="day">Вт</div><div class="idea">Бэкстейдж создания поста: «Сейчас покажу кое-что...»</div>
+    <div class="day">Ср</div><div class="idea">Опрос: два цвета ткани — «Какой?»</div>
+    <div class="day">Чт</div><div class="idea">Цитата о моде/стиле на фоне палитры бренда (Canva)</div>
+    <div class="day">Пт</div><div class="idea">Мини-видео: руки рисуют эскиз (10 сек)</div>
+    <div class="day">Сб</div><div class="idea">Бэкстейдж поста + «Что думаете?»</div>
+    <div class="day">Вс</div><div class="idea">Личное: прогулка, книга, вдохновение — «Воскресенье дизайнера»</div>
+  </div>
+
+  <div style="margin-top: 40px;">
+    <div class="section-title"><span>Оформление профиля</span></div>
+
+    <div class="profile-mockup">
+      <div class="profile-top">
+        <div class="profile-avatar">FR</div>
+        <div>
+          <div class="profile-handle">filrouge</div>
+          <div class="profile-stats">0 публикаций</div>
+        </div>
+      </div>
+      <div class="profile-bio"><strong>Fil Rouge</strong>
+Женская одежда &middot; Гомель
+Тихая уверенность в каждой вещи
+Первая коллекция — скоро &#x1FAA1;</div>
+    </div>
+
+    <p style="font-size: 13px; color: var(--terre); margin-top: 16px;">
+      <strong style="color: var(--nuit);">Вариант 2:</strong><br>
+      Одежда для тех, кто знает, кто она<br>
+      Рождение бренда &middot; Беларусь<br>
+      Коллекция — август 2026
+    </p>
+  </div>
+
+</div>
+
+<!-- ==================== CHECKLIST ==================== -->
+<div id="checklist" class="tab-content">
+
+  <div class="section-title"><span>Чек-лист</span></div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-text" id="progressText">0 / 14</div>
+
+  <ul class="checklist" id="mainChecklist">
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Создать аккаунт @filrouge (или @filrouge.by если занят)<span class="check-date">до 12 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Оформить шапку профиля (имя, описание, ссылка)<span class="check-date">до 12 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Сделать аватар — монограмма FR или логотип<span class="check-date">до 12 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Подготовить 3 обложки Highlights в цветах бренда (Canva)<span class="check-date">до 13 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Снять фото для поста 1 — «Кто я»<span class="check-date">до 13 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Снять фото для поста 2 — красная нить<span class="check-date">до 15 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Собрать мудборд в Canva/Pinterest<span class="check-date">до 17 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Сходить в магазин тканей и снять фото<span class="check-date">до 20 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Нарисовать 2–3 эскиза для поста 5<span class="check-date">до 22 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Сделать картинку «А или Б» для поста 6<span class="check-date">до 24 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>На встрече в ателье — снимать всё!<span class="check-date">до 27 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Собрать предметы в цветах бренда для флетлея<span class="check-date">до 29 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Сфотографировать «путь за месяц» для поста 9<span class="check-date">до 31 мая</span></span>
+    </li>
+    <li>
+      <input type="checkbox" onchange="updateProgress()">
+      <span>Опубликовать все 9 постов<span class="check-date">31 мая</span></span>
+    </li>
+  </ul>
+
+</div>
+
+</div><!-- .content -->
+
+<footer>
+  <p>Fil Rouge &middot; Контент-план &middot; Май 2026</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Скопировано!</div>
+
+<script>
+  // Tab navigation
+  function showTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Copy to clipboard
+  function copyText(id, btn) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Готово!';
+      btn.classList.add('copied');
+      showToast();
+      setTimeout(() => {
+        btn.textContent = 'Копировать';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // Toast notification
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1500);
+  }
+
+  // Checklist progress
+  function updateProgress() {
+    const checks = document.querySelectorAll('#mainChecklist input[type="checkbox"]');
+    const total = checks.length;
+    const done = [...checks].filter(c => c.checked).length;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = done + ' / ' + total;
+
+    // Save to localStorage
+    const state = [...checks].map(c => c.checked);
+    localStorage.setItem('filrouge-checklist', JSON.stringify(state));
+  }
+
+  // Restore checklist from localStorage
+  (function restoreChecklist() {
+    const saved = localStorage.getItem('filrouge-checklist');
+    if (saved) {
+      const state = JSON.parse(saved);
+      const checks = document.querySelectorAll('#mainChecklist input[type="checkbox"]');
+      checks.forEach((c, i) => { if (state[i]) c.checked = true; });
+      updateProgress();
+    }
+  })();
+</script>
+
+</body>
+</html>
